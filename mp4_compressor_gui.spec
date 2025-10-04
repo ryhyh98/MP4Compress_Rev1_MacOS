@@ -2,10 +2,10 @@
 
 
 a = Analysis(
-    ['C:\\Project\\MP4Compress\\mp4_compressor_gui.py'],
-    pathex=[],
+    ['mp4_compressor_gui.py'],
+    pathex=['C:\\Project\\MP4Compress_Rev1'],
     binaries=[],
-    datas=[('C:\\Project\\MP4Compress\\mp4_compressor.py', '.')],
+    datas=[('mp4_compressor.py', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

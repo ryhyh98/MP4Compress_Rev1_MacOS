@@ -1,94 +1,86 @@
-# MP4 Video Compressor Utility
+# MP4 Compressor & YouTube Downloader
 
-A utility to reduce the file size of MP4 videos while maintaining high visual and audio quality, available as both a command-line tool and a graphical user interface (GUI).
+A cross-platform desktop utility to download videos from YouTube and/or compress local video files to a smaller size using the modern H.265 (HEVC) codec.
+
+![GUI Screenshot](https://i.imgur.com/rG7i1OL.png)
+*Caption: The main interface showing controls for YouTube downloads, file/folder selection, quality adjustment, and the progress/log area.*
 
 ## Features
 
-*   Compresses MP4 videos using the efficient H.265 (HEVC) codec.
-*   Utilizes Constant Rate Factor (CRF) encoding for quality preservation.
-*   Adjustable CRF value for fine-tuning quality vs. file size.
-*   **Command-Line Interface (CLI):** Simple and scriptable.
-*   **Graphical User Interface (GUI):** 
-    *   User-friendly interface for easy operation.
-    *   Displays real-time compression progress as a percentage.
-*   Handles file paths with special characters (e.g., Korean, Japanese).
-*   Includes "류용효컨셉맵연구소" branding in the GUI.
+*   **YouTube Downloader:** Simply paste a YouTube URL to download the best available MP4 version of the video.
+*   **Efficient H.265 Compression:** Uses `ffmpeg` to significantly reduce file size while preserving high visual quality.
+*   **Single or Batch Processing:** Compress a single video file or an entire folder of videos in one go.
+*   **Wide Format Support:** Accepts most common video formats (e.g., `.mp4`, `.mkv`, `.mov`, `.avi`) as input.
+*   **Adjustable Quality:** An intuitive slider lets you control the Constant Rate Factor (CRF) to balance file size and visual quality (lower CRF = higher quality).
+*   **User-Friendly GUI:**
+    *   Simple, all-in-one interface built with Tkinter.
+    *   A visual progress bar shows the percentage complete for the current operation.
+    *   The status label changes color (green for success, red for failure) for clear feedback.
+    *   Buttons are disabled during processing to prevent errors.
+    *   A detailed log output from `ffmpeg` and `yt-dlp` can be selected and copied for easy debugging.
+*   **Cross-Platform:** Works on both macOS and Windows.
 
-## Requirements
+## Setup & Installation
 
-*   **Python 3.x** (for running the script directly)
-*   **FFmpeg:** This utility relies on `ffmpeg` for video processing. Please ensure `ffmpeg` is installed on your system and accessible in your system's PATH.
+This program requires **Python 3**, **FFmpeg**, and **yt-dlp**.
 
-    *   **Windows:** Download from [ffmpeg.org](https://ffmpeg.org/download.html) and add to PATH.
-    *   **macOS:** `brew install ffmpeg` (using Homebrew).
-    *   **Linux:** `sudo apt-get install ffmpeg` (Debian/Ubuntu) or `sudo dnf install ffmpeg` (Fedora).
+### 1. Install Python 3
 
-## Installation
+*   Go to [python.org](https://python.org/downloads/) and install the latest version of Python.
+*   **On Windows:** During installation, make sure to check the box that says **"Add Python to PATH"**.
+*   **On macOS:** Python 3 is typically pre-installed. You can check by opening `Terminal` and typing `python3 --version`.
 
-1.  **Clone the repository:**
-    ```bash
-    git clone [repository_url_here]
-    cd mp4-video-compressor
-    ```
-    *(Note: Replace `[repository_url_here]` with the actual URL once the project is set up in a repository.)*
+### 2. Install FFmpeg
 
-2.  **No additional Python packages are required** beyond standard library modules for running the CLI. For the GUI, `tkinter` is used, which is typically included with Python.
+`ffmpeg` is essential for video compression and for merging the video/audio from YouTube downloads.
 
-## Usage
+*   **On macOS (Recommended: Homebrew):**
+    1.  First, install Homebrew if you don't have it by running this in your Terminal:
+        ```bash
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        ```
+    2.  Then, install ffmpeg:
+        ```bash
+        brew install ffmpeg
+        ```
 
-### Command-Line Interface (CLI)
+*   **On Windows:**
+    1.  Download a `ffmpeg` build, for example from [Gyan.dev](https://www.gyan.dev/ffmpeg/builds/) (get the `ffmpeg-release-full.7z` file).
+    2.  Extract the downloaded file (you may need 7-Zip).
+    3.  Find the `bin` folder inside (it contains `ffmpeg.exe`).
+    4.  Add the full path to this `bin` folder to your Windows System Environment Variables (PATH). Search for "Edit the system environment variables" in the Start Menu to find this setting.
 
-```bash
-python mp4_compressor.py <input_file.mp4> [output_file.mp4] [--crf <value>]
-```
+### 3. Install Python Libraries
 
-*   `<input_file.mp4>`: Path to the MP4 video file you want to compress.
-*   `[output_file.mp4]`: (Optional) Path for the compressed output file. If not provided, a default name like `Compressed_input_file.mp4` will be used.
-*   `--crf <value>`: (Optional) Specify a Constant Rate Factor value. Lower values mean higher quality and larger file size. Recommended range for H.265 is typically 24-30. Default is 28.
-
-**CLI Examples:**
-
-*   Compress `my_video.mp4` and save as `Compressed_my_video.mp4`:
-    ```bash
-    python mp4_compressor.py my_video.mp4
-    ```
-*   Compress `holiday.mp4` and save as `holiday_small.mp4` with a CRF of 26:
-    ```bash
-    python mp4_compressor.py holiday.mp4 holiday_small.mp4 --crf 26
-    ```
-
-### Graphical User Interface (GUI)
-
-To run the GUI directly from the Python script:
+Open your terminal (or Command Prompt on Windows) and run the following command to install `yt-dlp`:
 
 ```bash
-python mp4_compressor_gui.py
+pip3 install yt-dlp
 ```
 
-Alternatively, you can use the standalone executable (Windows only, created using PyInstaller):
+## How to Run
 
-1.  **Generate the Executable:**
-    If you wish to create a standalone executable, you will need `PyInstaller`. Install it via pip:
+After completing the setup, navigate to the project directory in your terminal and run:
+
+```bash
+python3 mp4_compressor_gui.py
+```
+
+## How to Build a Standalone App
+
+You can create a standalone executable (`.app` for macOS, `.exe` for Windows) so you don't have to run the Python script directly. This requires `pyinstaller`.
+
+1.  **Install PyInstaller:**
     ```bash
-    pip install pyinstaller
+    pip3 install pyinstaller
     ```
-    Then, navigate to the project directory in your terminal and run:
+
+2.  **Run the Build Command:**
+    In the project directory, run the following command. It uses the included `.spec` file which has all the correct settings for the build.
     ```bash
     pyinstaller mp4_compressor_gui.spec
     ```
-    The executable (`mp4_compressor_gui.exe`) will be found in the `dist` folder within your project directory.
 
-2.  **Run the Executable:**
-    Simply double-click `mp4_compressor_gui.exe` in the `dist` folder, or run it from your terminal:
-    ```bash
-    ./dist/mp4_compressor_gui.exe
-    ```
-    (Adjust path as necessary for your OS)
-
-## Development
-
-*(This section is for developers contributing to the project.)*
-
-## License
-
-*(To be determined)*
+3.  **Find the Application:**
+    The final application will be created inside the `dist` folder.
+    *   **Note:** You can only build the executable for your current operating system. To build for Windows, you must run these commands on a Windows machine, and vice-versa for macOS.
